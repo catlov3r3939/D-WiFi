@@ -18,6 +18,17 @@ static class Networking
 
         return reply.Status == IPStatus.Success;
     }
+
+    public static bool isValidPacket(Byte[] data) {
+        if (data.Length <= 3)
+            return false;
+
+        if (!CompareByteArrays(data[0..3], new Byte[] {0x03, 0x02, 0x03})) {
+            return false;
+        }
+
+        return true;
+    } 
 };
 
 static class Filework {

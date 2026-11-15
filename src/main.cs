@@ -14,6 +14,10 @@ class Program {
 
         while (Networking.isConnected()) {
             Byte[] data = sock.Receive(ref RemoteIpEndPoint);
+
+            if (!Networking.isValidPacket(data))
+                continue;
+
             string dataStr = Encoding.ASCII.GetString(data);
 
             Filework.insertLog(dataStr, RemoteIpEndPoint.Address.ToString());
