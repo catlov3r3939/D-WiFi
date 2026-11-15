@@ -1,0 +1,2 @@
+/home/ultra/Documents/C#/D-WiFi/bin/Release/net10.0/linux-x64/publish/D-WiFi.pdb
+/home/ultra/Documents/C#/D-WiFi/bin/Release/net10.0/linux-x64/publish/D-WiFi

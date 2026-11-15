@@ -1,0 +1,14 @@
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.GeneratedMSBuildEditorConfig.editorconfig
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.AssemblyInfoInputs.cache
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.AssemblyInfo.cs
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.csproj.CoreCompileInputs.cache
+/home/ultra/Documents/C#/D-WiFi/bin/Debug/net10.0/D-WiFi
+/home/ultra/Documents/C#/D-WiFi/bin/Debug/net10.0/D-WiFi.deps.json
+/home/ultra/Documents/C#/D-WiFi/bin/Debug/net10.0/D-WiFi.runtimeconfig.json
+/home/ultra/Documents/C#/D-WiFi/bin/Debug/net10.0/D-WiFi.dll
+/home/ultra/Documents/C#/D-WiFi/bin/Debug/net10.0/D-WiFi.pdb
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.dll
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/refint/D-WiFi.dll
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.pdb
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/D-WiFi.genruntimeconfig.cache
+/home/ultra/Documents/C#/D-WiFi/obj/Debug/net10.0/ref/D-WiFi.dll
