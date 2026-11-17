@@ -91,3 +91,12 @@ static class Filework {
         return 0;
     }
 };
+
+static class Other {
+    public static void errorHandle(int err) {
+        if (err < 0) {
+            Console.WriteLine($"\n\nProgram exited with the error code {err}.\n");
+            Environment.Exit(err);
+        }
+    }
+};

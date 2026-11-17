@@ -20,7 +20,11 @@ class Program {
 
             string dataStr = Encoding.ASCII.GetString(data);
 
-            Filework.insertLog(dataStr, RemoteIpEndPoint.Address.ToString());
+            int err = Filework.insertLog(dataStr, RemoteIpEndPoint.Address.ToString());
+
+            Other.errorHandle(err);
         }
+
+        Console.WriteLine("\n\nWiFi has failed. Please restart program after WiFi has been connected.\n");
     }
 }
