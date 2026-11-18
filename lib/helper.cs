@@ -3,18 +3,25 @@ using System.Net.Sockets;
 using System.Net.NetworkInformation;
 using System.IO;
 using System;
+using System.Text.Json;
+
+public class Config {
+    public string ping_ip { get; set; }
+    public short port { get; set; }
+    public int ping_timeout { get; set; }
+};
 
 static class Networking 
 {
-    public static UdpClient giveRcvSock() {
-        UdpClient udpClient = new UdpClient(new IPEndPoint(IPAddress.Any, 4500));
+    public static UdpClient giveRcvSock(Config config) {
+        UdpClient udpClient = new UdpClient(new IPEndPoint(IPAddress.Any, config.port));
 
         return udpClient;
     }
 
-    public static bool isConnected() {
+    public static bool isConnected(Config config) {
         Ping pingsender = new Ping();
-        PingReply reply = pingsender.Send("1.1.1.1", 2000);
+        PingReply reply = pingsender.Send(config.ping_ip, config.ping_timeout);
 
         return reply.Status == IPStatus.Success;
     }
@@ -28,7 +35,19 @@ static class Networking
         }
 
         return true;
-    } 
+    }
+
+    private static bool CompareByteArrays(Byte[] first, Byte[] second) {
+        if (first.Length != second.Length)
+            return false;
+
+        for (int i = 0; i < first.Length; i++) {
+            if (first[i] != second[i])
+                return false;
+        }
+
+        return true;
+    }
 };
 
 static class Filework {
@@ -90,6 +109,18 @@ static class Filework {
 
         return 0;
     }
+
+    public static string createConfig() {
+        string path = spaceForLog();
+
+        path = Path.Combine(path, "config.json");
+
+        if (!File.Exists(path)) {
+            using (File.Create(path)) {}
+        }
+
+        return path;
+    }
 };
 
 static class Other {
@@ -98,5 +129,21 @@ static class Other {
             Console.WriteLine($"\n\nProgram exited with the error code {err}.\n");
             Environment.Exit(err);
         }
+    }
+
+    public static Config fileToConfig() {
+        string path = Filework.createConfig();
+
+        string allText = File.ReadAllText(path);
+
+        if (allText.Length == 0) {
+            Console.WriteLine("\n\nPlease make sure the config file is correctly formatted.\n");
+            Environment.Exit(-1);
+        }
+
+        Config config = 
+            JsonSerializer.Deserialize<Config>(allText);
+
+        return config;
     }
 };

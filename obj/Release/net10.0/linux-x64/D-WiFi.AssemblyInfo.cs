@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("D-WiFi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db062b02ddb0fdf9a37b7f9f4a06e8daecf5cd6c")]
 [assembly: System.Reflection.AssemblyProductAttribute("D-WiFi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("D-WiFi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
