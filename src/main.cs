@@ -3,9 +3,15 @@ using System.Net.Sockets;
 using System.Net;
 using System.Text;
 using System;
+using System.Threading;
 
 class Program {
-    static void Main() {
+    static void Main(string[] args) {
+        if (Other.handleArgs(args) != 0)
+        {
+            return;
+        }
+
         Console.WriteLine("D-WiFi at your service.");
         Console.WriteLine("Copyright (c) 2026 Ultra. All Rights Reserved.\n");
 
@@ -20,6 +26,9 @@ class Program {
 
         UdpClient sock = Networking.giveRcvSock(config);
         IPEndPoint RemoteIpEndPoint = new IPEndPoint(IPAddress.Any, 0);
+
+        Thread t = new Thread(() => Other.LocalHandle(config));
+        t.Start();
 
         while (Networking.isConnected(config)) {
             Byte[] data = sock.Receive(ref RemoteIpEndPoint);

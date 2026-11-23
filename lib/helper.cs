@@ -4,6 +4,8 @@ using System.Net.NetworkInformation;
 using System.IO;
 using System;
 using System.Text.Json;
+using System.Reflection;
+using System.Text;
 
 public class Config {
     public string ping_ip { get; set; }
@@ -62,7 +64,7 @@ static class Filework {
         }
     }
 
-    private static string spaceForLog() {
+    public static string spaceForLog() {
         string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "D-WiFi");
         if (!Directory.Exists(path)) {
             Directory.CreateDirectory(path);
@@ -145,5 +147,68 @@ static class Other {
             JsonSerializer.Deserialize<Config>(allText);
 
         return config;
+    }
+
+    public static void LocalHandle(Config config)
+    {
+        var Config = (Config)config!;
+        int socketPort = 12000;
+        UdpClient LocalSock = new UdpClient(new IPEndPoint(IPAddress.Loopback, socketPort));
+
+        UdpClient OutwardSock = new UdpClient();
+        IPEndPoint endP = new IPEndPoint(IPAddress.Broadcast, Config.port);
+
+        byte[] header = { 0x03, 0x02, 0x03 };
+
+        while (true)
+        {
+            IPEndPoint ipEnd = new IPEndPoint(IPAddress.Any, 0);
+            byte[] data = LocalSock.Receive(ref ipEnd);
+
+            if (data[0] == 0x00) // SEND OUT MESSAGE
+            {
+                byte[] newData = new byte[data.Length - 1];
+                Buffer.BlockCopy(data, 1, newData, 0, data.Length - 1);
+
+                byte[] merged = new byte[newData.Length + header.Length];
+                Buffer.BlockCopy(header, 0, merged, 0, header.Length);
+                Buffer.BlockCopy(newData, 0, merged, header.Length, newData.Length);
+
+                OutwardSock.Send(merged, merged.Length, endP);
+            }
+
+            if (data[0] == 0x01) // KILL PROGRAM
+            {
+                Environment.Exit(0);
+            }
+
+            if (data[0] == 0x02) // GIVE PATH TO D-WIFI DIRECTORY
+            {
+                string path = Filework.spaceForLog();
+                byte[] toSend = Encoding.UTF8.GetBytes(path);
+
+                LocalSock.Send(toSend, toSend.Length, ipEnd);
+            }
+        }
+    }
+
+    public static int handleArgs(string[] args)
+    {
+        if (args.Length > 0)
+        {
+            if (args[0] == "--version")
+                Console.WriteLine($"Current version is v{Assembly.GetExecutingAssembly().GetName().Version}.");
+
+            if (args[0] == "--config-loc")
+            {
+                string path = Filework.createConfig();
+
+                Console.WriteLine($"Configuration File --> {path}");
+            }
+
+            return 1;
+        } else {
+            return 0;
+        }
     }
 };

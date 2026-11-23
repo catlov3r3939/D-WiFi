@@ -7,7 +7,7 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/linux-x64": {
-      "D-WiFi/1.0.0": {
+      "D-WiFi/1.2.0.0": {
         "dependencies": {
           "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64": "10.0.13"
         },
@@ -757,7 +757,7 @@
     }
   },
   "libraries": {
-    "D-WiFi/1.0.0": {
+    "D-WiFi/1.2.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
